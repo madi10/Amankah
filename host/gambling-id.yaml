@@ -18,6 +18,10 @@ payload:
   - DOMAIN-SUFFIX,198.13.48.166
   - DOMAIN-SUFFIX,1bet.com
   - DOMAIN-SUFFIX,1bet2bet.com
+  - DOMAIN-SUFFIX,insightjs.com
+  - DOMAIN-SUFFIX,analytics.insightjs.com
+  - DOMAIN-SUFFIX,insightjs.org
+  - DOMAIN-SUFFIX,89.127.233.127
   - DOMAIN-SUFFIX,1stlines.com
   - DOMAIN-SUFFIX,1vice.ag
   - DOMAIN-SUFFIX,1x2plus.com
