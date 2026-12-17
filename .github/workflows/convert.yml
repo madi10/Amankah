@@ -2,13 +2,16 @@ name: Daily Conversion
 
 on:
   schedule:
-    - cron: '0 16 * * *'  # Every minute for testing; change to '0 16 * * *' for 00:00 WITA (16:00 UTC)
+    - cron: '0 16 * * *'  # 16:00 UTC = 00:00 WITA
   push:
     branches:
       - main
     paths:
       - 'host/*.txt'
-#  workflow_dispatch:
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   convert:
@@ -19,7 +22,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.9'  # Ganti dengan versi Python lokal kamu
+          python-version: '3.12'
 
       - name: Install dependencies
         run: |
@@ -53,6 +56,4 @@ jobs:
           git config --global user.email "${{ secrets.AC_AJA }}"
           git add host/* || echo "No files to add"
           git commit -m "Daily conversion" || echo "No changes to commit"
-          git push || echo "No changes to push"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          git push https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git HEAD:${{ github.ref_name }} || echo "No changes to push"
